@@ -1,18 +1,35 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        unordered_map<int, int> mpp;
+        int slow = nums[0];
+        int fast = nums[0];
 
-        for (int i = 0; i < nums.size(); i++) {
-            mpp[nums[i]]++;
-        }
-        int ans = 0;
-        for (auto it : mpp) {
-            if (it.second > 1) {
-                ans = it.first;
-            }
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        slow = nums[0];
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
         }
 
-        return ans;
+        return slow;
     }
 };
+
+// // brute force
+// unordered_map<int, int> mpp;
+
+// for (int i = 0; i < nums.size(); i++) {
+//     mpp[nums[i]]++;
+// }
+// int ans = 0;
+// for (auto it : mpp) {
+//     if (it.second > 1) {
+//         ans = it.first;
+//     }
+// }
+
+// return ans;
